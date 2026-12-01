@@ -20,12 +20,11 @@
 \usepackage{xepersian}
 \settextfont[Path=assets/fonts/,Extension=.ttf,
   UprightFont=*-Regular,BoldFont=*-Bold,
-  ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,
-  FakeStretch=.83]{ParsiMatn}
+  ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]{ParsiMatn}
 \setlatintextfont[Path=assets/fonts/,Extension=.otf,
   UprightFont=*-Regular,BoldFont=*-Bold,
   ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,
-  Scale=.96,FakeStretch=.88]{NimbusRoman}
+  Scale=.96]{NimbusRoman}
 \DefaultMathDigits
 
 \definecolor{headerblue}{HTML}{DAEEF3}
@@ -60,7 +59,7 @@
         \textbf{دستیاران آموزشی مرتبط:} مهدی اشراقی‌، مهدی اوشنی\end{RTL}}};
     \node[inner sep=0pt] at (137.25,4)
       {\parbox{88mm}{\begin{RTL}\centering\fontsize{12}{15}\selectfont\bfseries
-        مهلت تحویل (بدون کسر نمره): سه شنبه \lr{26}آبان\end{RTL}}};
+        مهلت تحویل (بدون کسر نمره): سه‌شنبه 26 آبان\end{RTL}}};
 }
 
 % Draw the triple-rule frame on every page.
@@ -87,15 +86,15 @@
 \pagestyle{empty}
 
 \newlength{\bodygap}
-\newcommand{\assignmentpage}{\fontsize{14}{19.5}\selectfont\setlength{\bodygap}{7pt}}
+\newcommand{\assignmentpage}{\fontsize{13}{18.5}\selectfont\setlength{\bodygap}{6pt}}
 \newcommand{\newassignmentpage}{\clearpage\assignmentpage}
 \newcommand{\score}[1]{{\color{scorecolor}#1}}
 \newcommand{\assignmentsection}[2]{%
   \par\addvspace{4pt}\noindent{\bfseries\fontsize{15}{21}\selectfont
-    #1 (\lr{#2} نمره)}\par\addvspace{5pt}}
+    #1 (#2 نمره)}\par\addvspace{5pt}}
 \newcommand{\question}[2]{%
   \par\addvspace{10pt}\needspace{2\baselineskip}\noindent
-  {\bfseries سوال \lr{#1}#2}\hspace{.35em}\ignorespaces}
+  {\bfseries سوال #1#2}\hspace{.35em}\ignorespaces}
 \newcommand{\bodyparagraph}[2][8pt]{%
   \par\addvspace{#1}\noindent#2\par}
 \newcommand{\subquestion}[3][8pt]{%
