@@ -12,19 +12,20 @@ Repository for preparing **Homework 3** of the Machine Learning course (Persian 
 
 ```text
 ML-HW3/
-├── main.tex                  # Main LaTeX entrypoint (geometry, fonts, header, page frames)
-├── main.pdf                  # Compiled assignment PDF
+├── main.tex                       # Main LaTeX entrypoint (geometry, fonts, header, page frames)
+├── main.pdf                       # Compiled assignment PDF
 ├── notebooks/
-│   └── HWP1_SVM.ipynb        # Practical 1: Dual L1/L2-SVM, Kernels, Outlier Sensitivity, One-Class SVM & RFF
+│   ├── HWP1_SVM.ipynb             # Practical 1: Dual L1/L2-SVM, Kernels, Outlier Sensitivity, One-Class SVM & RFF
+│   └── HWP2_Decision_Trees.ipynb  # Practical 2: CART from Scratch, Impurity Pathologies, LOO & Pruning
 ├── sections/
-│   ├── theoretical.tex       # Theoretical section (complete — 100 points)
-│   ├── practical.tex         # Practical section overview & instructions (25 points)
-│   └── notes.tex             # Supplementary closing notes
+│   ├── theoretical.tex            # Theoretical section (complete — 100 points)
+│   ├── practical.tex              # Practical section overview & instructions (50 points)
+│   └── notes.tex                  # Supplementary closing notes
 ├── assets/
-│   ├── university_logo.png   # University logo used in the repeated header
-│   └── fonts/                # Bundled ParsiMatn and NimbusRoman fonts
-├── texmf/                    # Bundled xepersian and bidi packages for portable builds
-└── .gitignore                # Ignores LaTeX build artifacts, .venv, Python/Jupyter caches, and OS files
+│   ├── university_logo.png        # University logo used in the repeated header
+│   └── fonts/                     # Bundled ParsiMatn and NimbusRoman fonts
+├── texmf/                         # Bundled xepersian and bidi packages for portable builds
+└── .gitignore                     # Ignores LaTeX build artifacts, .venv, Python/Jupyter caches, and OS files
 ```
 
 ---
@@ -43,13 +44,17 @@ Contains 6 graduate-level questions covering **SVM**, **Decision Trees**, and **
 | 5 | Learning Theory (1): Exact VC-Dimension Proofs & Parameter Count Relationship | 20 |
 | 6 | Learning Theory (2): PAC Sample Complexity for Decision Trees & SVM Generalization Bounds | 15 |
 
-### 2. Practical Section (`sections/practical.tex` & `notebooks/`) — Practical 1 Ready (25 points)
-- **`notebooks/HWP1_SVM.ipynb`** (in English, aligned with Theoretical Questions 1–3):
-  1. **Part 1:** Dual L1-SVM & L2-SVM solver from scratch (`scipy.optimize.minimize` SLSQP) + KKT verification against `sklearn.svm.SVC`.
-  2. **Part 2:** Numerical Mercer/PSD verification (including $\exp(-|x-z|^3)$ counterexample), custom Histogram Intersection kernel (`kernel='precomputed'`), and uniform feature scaling ($C' = C / \lambda^2$).
-  3. **Part 3:** Outlier sensitivity comparison between L1-SVM and L2-SVM.
-  4. **Part 4:** Anomaly detection with `OneClassSVM` ($\nu$-property on Breast Cancer) & scalability benchmark (`SVC` vs. `RBFSampler` + `SGDClassifier`).
-- A commented placeholder for `HWP2` (e.g., Decision Trees) remains in `sections/practical.tex` if a second practical notebook is added later.
+### 2. Practical Section (`sections/practical.tex` & `notebooks/`) — Ready (50 points)
+- **`notebooks/HWP1_SVM.ipynb`** (25 points, in English, aligned with Theoretical Questions 1–3):
+  1. Dual L1-SVM & L2-SVM solver from scratch (`SLSQP`) + KKT verification against `SVC`.
+  2. Numerical Mercer/PSD verification (including $\exp(-|x-z|^3)$), custom Histogram Intersection kernel (`kernel='precomputed'`), and uniform scaling ($C' = C / \lambda^2$).
+  3. Outlier sensitivity comparison between L1-SVM and L2-SVM.
+  4. Anomaly detection with `OneClassSVM` ($\nu$-property on Breast Cancer) & scalability benchmark (`SVC` vs. `RBFSampler` + `SGDClassifier`).
+- **`notebooks/HWP2_Decision_Trees.ipynb`** (25 points, in English, aligned with Theoretical Question 4):
+  1. Impurity measures (`gini`, `entropy`, `misclassification`) & recursive `DecisionTreeCART` from scratch.
+  2. Impurity pathologies ($\Delta I_{\text{err}} = 0$, child entropy increase), greedy XOR failure, and pre-pruning vs. post-pruning paradox.
+  3. Axis-aligned geometry: adversarial 100% LOO error construction and diagonal staircase effect ($45^\circ$ rotation).
+  4. Cost-complexity pruning (`ccp_alpha`) curve and bootstrap prediction variance comparison (Single Tree vs. Random Forest).
 
 ---
 
@@ -62,7 +67,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-To run the practical notebook locally:
+To run the practical notebooks locally:
 
 ```bash
 python -m venv .venv
