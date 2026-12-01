@@ -1,0 +1,118 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX from this directory.
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,left=13.5mm,right=13.5mm,top=53mm,bottom=17mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{colortbl,array,tabularx,multirow}
+\usepackage{tikz}
+\usepackage{needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+% xepersian and its bidi patches must be loaded after the other packages.
+% The bundled copies also support TeX installations without lang-arabic.
+\makeatletter
+\def\input@path{{texmf/xepersian/}{texmf/bidi/}}
+\makeatother
+\usepackage{xepersian}
+\settextfont[Path=assets/fonts/,Extension=.ttf,
+  UprightFont=*-Regular,BoldFont=*-Bold,
+  ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,
+  FakeStretch=.83]{ParsiMatn}
+\setlatintextfont[Path=assets/fonts/,Extension=.otf,
+  UprightFont=*-Regular,BoldFont=*-Bold,
+  ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,
+  Scale=.96,FakeStretch=.88]{NimbusRoman}
+\DefaultMathDigits
+
+\definecolor{headerblue}{HTML}{DAEEF3}
+\definecolor{targetpink}{HTML}{F2DBDB}
+\definecolor{scorecolor}{HTML}{C00000}
+\hypersetup{pdftitle={تمرین سری سوم درس یادگیری ماشین},
+  pdfauthor={},pdfsubject={Reconstructed from DL\_HW1 (2).docx}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{3pt}
+\setlength{\arrayrulewidth}{.4pt}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+% One reusable three-part university header, in physical left-to-right order.
+\newcommand{\universityheader}{%
+    \draw[line width=.4pt] (0,0) rectangle (183,34.2);
+    \draw[line width=.4pt] (22.3,0)--(22.3,34.2);
+    \draw[line width=.4pt] (91.5,0)--(91.5,34.2);
+    \draw[line width=.4pt] (91.5,8)--(183,8);
+    \node[inner sep=0pt] at (11.15,17.1)
+      {\includegraphics[width=16.2mm]{assets/university_logo.png}};
+    \node[inner sep=0pt] at (56.9,17.1)
+      {\parbox{65mm}{\begin{RTL}\centering\fontsize{15}{23}\selectfont\bfseries
+        تمرین سری سوم درس\\یادگیری ماشین\end{RTL}}};
+    \node[anchor=north east,inner sep=0pt] at (180.5,32.5)
+      {\parbox{86mm}{\begin{RTL}\raggedleft\fontsize{12.5}{18}\selectfont
+        \textbf{نام مدرس:} دکتر داودآبادی\\[15pt]
+        \textbf{دستیاران آموزشی مرتبط:} مهدی اشراقی‌، مهدی اوشنی\end{RTL}}};
+    \node[inner sep=0pt] at (137.25,4)
+      {\parbox{88mm}{\begin{RTL}\centering\fontsize{12}{15}\selectfont\bfseries
+        مهلت تحویل (بدون کسر نمره): سه شنبه \lr{26}آبان\end{RTL}}};
+}
+
+% The first source page has no visible frame; later pages have a triple rule.
+\newcommand{\pagedecoration}{%
+  \ifnum\value{page}>1
+    \begin{tikzpicture}[remember picture,overlay]
+      \draw[line width=.35pt] ([xshift=8.8mm,yshift=-8.8mm]current page.north west)
+        rectangle ([xshift=-8.8mm,yshift=8.8mm]current page.south east);
+      \draw[line width=1.25pt] ([xshift=9.45mm,yshift=-9.45mm]current page.north west)
+        rectangle ([xshift=-9.45mm,yshift=9.45mm]current page.south east);
+      \draw[line width=.35pt] ([xshift=10.1mm,yshift=-10.1mm]current page.north west)
+        rectangle ([xshift=-10.1mm,yshift=10.1mm]current page.south east);
+    \end{tikzpicture}%
+  \fi
+}
+\AddToHook{shipout/background}{\pagedecoration}
+\AddToHook{shipout/foreground}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{scope}[shift={([xshift=13.5mm,yshift=-46.2mm]current page.north west)},x=1mm,y=1mm]
+      \universityheader
+    \end{scope}
+    \node[anchor=south,inner sep=0pt] at
+      ([yshift=12.6mm]current page.south) {\fontsize{12}{14}\selectfont\thepage};
+  \end{tikzpicture}%
+}
+\pagestyle{empty}
+
+\newlength{\bodygap}
+\newcommand{\assignmentpage}{\fontsize{14}{19.5}\selectfont\setlength{\bodygap}{7pt}}
+\newcommand{\newassignmentpage}{\clearpage\assignmentpage}
+\newcommand{\score}[1]{{\color{scorecolor}#1}}
+\newcommand{\assignmentsection}[2]{%
+  \par\addvspace{4pt}\noindent{\bfseries\fontsize{15}{21}\selectfont
+    #1 (\lr{#2} نمره)}\par\addvspace{5pt}}
+\newcommand{\question}[2]{%
+  \par\addvspace{10pt}\needspace{2\baselineskip}\noindent
+  {\bfseries سوال \lr{#1}#2}\hspace{.35em}\ignorespaces}
+\newcommand{\bodyparagraph}[2][8pt]{%
+  \par\addvspace{#1}\noindent#2\par}
+\newcommand{\subquestion}[3][8pt]{%
+  \bodyparagraph[#1]{#2) #3}}
+\newcommand{\bulletitem}[2][8pt]{%
+  \bodyparagraph[#1]{\hangindent=4mm\hangafter=1\textbullet\hspace{1mm}#2}}
+\newcommand{\subbullet}[2][8pt]{%
+  \bodyparagraph[#1]{\hspace{4mm}\(\circ\)\hspace{1mm}#2}}
+\newcommand{\numberitem}[3][8pt]{%
+  \bodyparagraph[#1]{\hangindent=4mm\hangafter=1\rl{#2.}\hspace{1mm}#3}}
+\newenvironment{assignmenttable}{%
+  \par\addvspace{8pt}\begingroup\fontsize{12}{16}\selectfont
+  \begin{center}}{\end{center}\endgroup\par\addvspace{5pt}}
+\newcommand{\tableheadcell}[1]{\parbox[c][18mm][c]{\linewidth}{\centering #1}}
+
+\begin{document}
+\input{sections/theoretical}
+\input{sections/practical}
+\input{sections/notes}
+\end{document}
