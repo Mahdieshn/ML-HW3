@@ -1,6 +1,6 @@
 # Machine Learning — Homework 3 (ML-HW3)
 
-Repository for preparing **Homework 3** of the Machine Learning course (Persian LaTeX/XePersian theory handout + practical notebooks).
+Repository for preparing **Homework 3** of the Machine Learning course (Persian LaTeX/XePersian theory handout + English practical Jupyter notebooks).
 
 - **Instructor:** Dr. Davoodabadi
 - **Teaching Assistants:** Mahdi Eshraghi, Mahdi Oshani
@@ -13,16 +13,18 @@ Repository for preparing **Homework 3** of the Machine Learning course (Persian 
 ```text
 ML-HW3/
 ├── main.tex                  # Main LaTeX entrypoint (geometry, fonts, header, page frames)
-├── main.pdf                  # Current compiled assignment PDF
+├── main.pdf                  # Compiled assignment PDF
+├── notebooks/
+│   └── HWP1_SVM.ipynb        # Practical 1: Dual L1/L2-SVM, Kernels, Outlier Sensitivity, One-Class SVM & RFF
 ├── sections/
 │   ├── theoretical.tex       # Theoretical section (complete — 100 points)
-│   ├── practical.tex         # Practical section (WIP — still holds previous template questions)
+│   ├── practical.tex         # Practical section overview & instructions (25 points)
 │   └── notes.tex             # Supplementary closing notes
 ├── assets/
 │   ├── university_logo.png   # University logo used in the repeated header
 │   └── fonts/                # Bundled ParsiMatn and NimbusRoman fonts
 ├── texmf/                    # Bundled xepersian and bidi packages for portable builds
-└── .gitignore                # Ignores LaTeX build artifacts, Python/Jupyter caches, and OS files
+└── .gitignore                # Ignores LaTeX build artifacts, .venv, Python/Jupyter caches, and OS files
 ```
 
 ---
@@ -41,32 +43,36 @@ Contains 6 graduate-level questions covering **SVM**, **Decision Trees**, and **
 | 5 | Learning Theory (1): Exact VC-Dimension Proofs & Parameter Count Relationship | 20 |
 | 6 | Learning Theory (2): PAC Sample Complexity for Decision Trees & SVM Generalization Bounds | 15 |
 
-### 2. Practical Section (`sections/practical.tex`) — In Progress
-* Currently contains leftover placeholder items (`HWP1`: Loss Functions, `HWP2`: Forward-Only MLP) from a previous assignment template (`DL_HW1`). These need to be replaced with the practical questions for Homework 3.
-* Practical Jupyter notebooks have not been added to the repository yet.
+### 2. Practical Section (`sections/practical.tex` & `notebooks/`) — Practical 1 Ready (25 points)
+- **`notebooks/HWP1_SVM.ipynb`** (in English, aligned with Theoretical Questions 1–3):
+  1. **Part 1:** Dual L1-SVM & L2-SVM solver from scratch (`scipy.optimize.minimize` SLSQP) + KKT verification against `sklearn.svm.SVC`.
+  2. **Part 2:** Numerical Mercer/PSD verification (including $\exp(-|x-z|^3)$ counterexample), custom Histogram Intersection kernel (`kernel='precomputed'`), and uniform feature scaling ($C' = C / \lambda^2$).
+  3. **Part 3:** Outlier sensitivity comparison between L1-SVM and L2-SVM.
+  4. **Part 4:** Anomaly detection with `OneClassSVM` ($\nu$-property on Breast Cancer) & scalability benchmark (`SVC` vs. `RBFSampler` + `SGDClassifier`).
+- A commented placeholder for `HWP2` (e.g., Decision Trees) remains in `sections/practical.tex` if a second practical notebook is added later.
 
 ---
 
-## Compiling the PDF
+## Compiling the PDF & Running Notebooks
 
-Compile `main.tex` using **XeLaTeX** from the repository root. Run it **twice** so TikZ positions the repeated headers and page frames properly:
+Compile `main.tex` using **XeLaTeX** from the repository root (run **twice** for TikZ headers and frames):
 
 ```bash
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Or with `latexmk`:
+To run the practical notebook locally:
 
 ```bash
-latexmk -xelatex main.tex
+python -m venv .venv
+# Activate .venv, then:
+pip install numpy scipy scikit-learn matplotlib jupyter
 ```
-
-> Fonts are loaded directly from `assets/fonts/` and `xepersian`/`bidi` are bundled in `texmf/`, so no extra system fonts or TeX packages are required (works out of the box locally or on Overleaf with the XeLaTeX compiler).
 
 ---
 
 ## Collaboration Notes
 
-- Temporary LaTeX outputs (`.aux`, `.log`, `.out`, `.synctex.gz`), Python caches, and Jupyter checkpoints are excluded via `.gitignore`.
-- Edit question content only inside `sections/` and recompile `main.pdf` after updates.
+- Temporary LaTeX outputs (`.aux`, `.log`, `.out`, `.synctex.gz`), `.venv/`, and Jupyter checkpoints are excluded via `.gitignore`.
+- Edit question content inside `sections/` and recompile `main.pdf` after updates.

@@ -7,6 +7,8 @@
 \usepackage{graphicx}
 \usepackage[table]{xcolor}
 \usepackage{colortbl,array,tabularx,multirow}
+% TeX Live 2026 array.sty dropped \UseMathForPositioningText while bidi still calls it.
+\providecommand\UseMathForPositioningText{}
 \usepackage{tikz}
 \usepackage{needspace}
 \usepackage[unicode,hidelinks]{hyperref}
@@ -61,18 +63,16 @@
         مهلت تحویل (بدون کسر نمره): سه شنبه \lr{26}آبان\end{RTL}}};
 }
 
-% The first source page has no visible frame; later pages have a triple rule.
+% Draw the triple-rule frame on every page.
 \newcommand{\pagedecoration}{%
-  \ifnum\value{page}>1
-    \begin{tikzpicture}[remember picture,overlay]
-      \draw[line width=.35pt] ([xshift=8.8mm,yshift=-8.8mm]current page.north west)
-        rectangle ([xshift=-8.8mm,yshift=8.8mm]current page.south east);
-      \draw[line width=1.25pt] ([xshift=9.45mm,yshift=-9.45mm]current page.north west)
-        rectangle ([xshift=-9.45mm,yshift=9.45mm]current page.south east);
-      \draw[line width=.35pt] ([xshift=10.1mm,yshift=-10.1mm]current page.north west)
-        rectangle ([xshift=-10.1mm,yshift=10.1mm]current page.south east);
-    \end{tikzpicture}%
-  \fi
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=.35pt] ([xshift=8.8mm,yshift=-8.8mm]current page.north west)
+      rectangle ([xshift=-8.8mm,yshift=8.8mm]current page.south east);
+    \draw[line width=1.25pt] ([xshift=9.45mm,yshift=-9.45mm]current page.north west)
+      rectangle ([xshift=-9.45mm,yshift=9.45mm]current page.south east);
+    \draw[line width=.35pt] ([xshift=10.1mm,yshift=-10.1mm]current page.north west)
+      rectangle ([xshift=-10.1mm,yshift=10.1mm]current page.south east);
+  \end{tikzpicture}%
 }
 \AddToHook{shipout/background}{\pagedecoration}
 \AddToHook{shipout/foreground}{%
