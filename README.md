@@ -37,12 +37,12 @@ Contains 6 graduate-level questions covering **SVM**, **Decision Trees**, and **
 
 | # | Topic | Points |
 | :---: | :--- | :---: |
-| 1 | Kernel Algebra & Feature Scaling Effects in SVM | 15 |
-| 2 | L2 Soft-Margin SVM & Outlier Sensitivity Analysis | 20 |
-| 3 | Support Vector Data Description (SVDD) & Equivalence to One-Class SVM | 15 |
-| 4 | Decision Tree Foundations, Greedy Failures & Pruning Paradox | 15 |
-| 5 | Learning Theory (1): Exact VC-Dimension Proofs & Parameter Count Relationship | 20 |
-| 6 | Learning Theory (2): PAC Sample Complexity for Decision Trees & SVM Generalization Bounds | 15 |
+| 1 | Kernel Algebra & Feature Scaling Effects in SVM | 20 |
+| 2 | L2 Soft-Margin SVM & Outlier Sensitivity Analysis (Part د bonus) | 20 |
+| 3 | Support Vector Data Description (SVDD) & Equivalence to One-Class SVM (Part ج bonus) | 15 |
+| 4 | Decision Tree Foundations, Greedy Failures & Pruning Paradox (Part ج bonus) | 15 |
+| 5 | Learning Theory (1): Exact VC-Dimension Proofs & Parameter Count Relationship (Part ج bonus) | 20 |
+| 6 | Learning Theory (2): PAC Sample Complexity for Decision Trees & SVM Generalization Bounds (Part ب bonus) | 10 |
 
 ### 2. Practical Section (`sections/practical.tex` & `notebooks/`) — Ready (50 points)
 - **`notebooks/HWP1_SVM.ipynb`** (25 points, in English, aligned with Theoretical Questions 1–3):
